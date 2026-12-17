@@ -1,0 +1,84 @@
+/*
+ * Estilos das referências de origem do chat (task 15.2).
+ *
+ * Consome exclusivamente os tokens de theme.css (nunca valores hard-coded).
+ * Cada referência é um chip no formato pill (--radius-pill) sobre fundo sutil
+ * (--color-surface-muted). A distinção visual entre as duas origens (R5.5):
+ *   - wiki_page: acento teal (--color-secondary) — página compilada da wiki.
+ *   - chunk:     acento neutro (--color-text-muted) — documento/fonte bruta.
+ */
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space-unit) * 0.75);
+}
+
+.sources__label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.sources__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space-unit) * 0.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 0.5);
+  max-width: 100%;
+  padding: calc(var(--space-unit) * 0.25) calc(var(--space-unit) * 1);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-label);
+  line-height: 1.4;
+}
+
+.sources__chip-icon {
+  font-size: var(--font-size-label);
+  line-height: 1;
+}
+
+.sources__chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+
+/* Origem: Pagina_Wiki — acento teal (cor secundária). */
+.sources__chip--wiki {
+  color: var(--color-secondary);
+  border-color: color-mix(in srgb, var(--color-secondary) 40%, var(--color-border));
+  background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-surface-muted));
+  font-weight: var(--font-weight-medium);
+}
+
+/* Origem: Chunk/Documento do Fallback_Vetorial — acento neutro. */
+.sources__chip--chunk {
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  background-color: var(--color-surface-muted);
+}
+
+/* Acessibilidade: texto do tipo de origem visualmente oculto porém legível. */
+.sources .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

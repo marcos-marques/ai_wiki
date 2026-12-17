@@ -1,0 +1,140 @@
+/*
+ * Layout base da SPA — consome exclusivamente os tokens de theme.css.
+ * Fundação visual para as áreas de documentos e chat (14.2/14.3/15.x).
+ */
+
+.app-canvas {
+  min-height: 100%;
+  padding: calc(var(--space-unit) * 4);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: var(--color-canvas);
+}
+
+.app-card {
+  width: 100%;
+  max-width: 960px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--card-padding);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 3);
+}
+
+/* -------------------------------------------------------------------- */
+/* Cabeçalho                                                            */
+/* -------------------------------------------------------------------- */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 0.5);
+}
+
+.app-title {
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-secondary);
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: var(--font-size-body);
+  color: var(--color-text-muted);
+}
+
+/* -------------------------------------------------------------------- */
+/* Navegação em pills                                                   */
+/* -------------------------------------------------------------------- */
+.pill-nav {
+  display: flex;
+  gap: var(--space-unit);
+}
+
+.pill {
+  border: none;
+  cursor: pointer;
+  padding: var(--space-unit) calc(var(--space-unit) * 2);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pill:hover {
+  background-color: var(--color-border);
+}
+
+.pill--active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.pill--active:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* -------------------------------------------------------------------- */
+/* Conteúdo / placeholders de área                                      */
+/* -------------------------------------------------------------------- */
+.app-content {
+  min-height: 240px;
+}
+
+.area-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 2);
+  align-items: flex-start;
+}
+
+.card-title {
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-semibold);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* -------------------------------------------------------------------- */
+/* Botões                                                               */
+/* -------------------------------------------------------------------- */
+.btn {
+  cursor: pointer;
+  padding: var(--space-unit) calc(var(--space-unit) * 2);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn--primary:not(:disabled):hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--secondary:not(:disabled):hover {
+  background-color: var(--color-surface-muted);
+}

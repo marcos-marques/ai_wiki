@@ -1,0 +1,523 @@
+/*
+ * Estilos da área de Chat (task 15.1).
+ * Consome exclusivamente os tokens de theme.css (nunca valores hard-coded),
+ * conforme o design system. Bolhas de mensagem com --radius-card; bolha do
+ * assistente em --color-surface-muted; bolha do usuário em tom suave do
+ * --color-primary; indicador de "processando" discreto em --color-text-muted;
+ * botão de nova sessão no estilo secundário (herdado de .btn--secondary);
+ * campo de entrada com --radius-control e foco em --color-primary.
+ */
+
+/* -------------------------------------------------------------------- */
+/* Layout de duas colunas: barra lateral de conversas + área de chat     */
+/* -------------------------------------------------------------------- */
+.chat-area {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: calc(var(--space-unit) * 3);
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .chat-area {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 2);
+  height: 100%;
+  min-width: 0;
+}
+
+/* -------------------------------------------------------------------- */
+/* Barra lateral de conversas (task 22.1)                                */
+/* -------------------------------------------------------------------- */
+.chat-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 1.5);
+}
+
+.chat-sidebar__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-unit);
+}
+
+.chat-sidebar__title {
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.chat-sidebar__new {
+  width: 100%;
+}
+
+.chat-sidebar__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-label);
+}
+
+.chat-sidebar__empty {
+  font-size: var(--font-size-label);
+}
+
+.chat-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 0.5);
+}
+
+/*
+ * A linha do item combina o botão selecionável da sessão e o botão de
+ * exclusão (lixeira) lado a lado. O visual de "cartão" (fundo, borda, destaque
+ * da ativa) vive na linha; o botão da sessão fica transparente e ocupa o
+ * espaço restante.
+ */
+.chat-sidebar__row {
+  display: flex;
+  align-items: stretch;
+  gap: calc(var(--space-unit) * 0.25);
+  border: 1px solid transparent;
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-control);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.chat-sidebar__row:hover {
+  background-color: var(--color-border);
+}
+
+.chat-sidebar__row--active {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface-muted));
+}
+
+.chat-sidebar__item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 0.25);
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  border-radius: var(--radius-control);
+  padding: var(--space-unit) calc(var(--space-unit) * 1.5);
+}
+
+.chat-sidebar__item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* Botão de exclusão: discreto (muted) e vira "perigo" no hover/foco. */
+.chat-sidebar__delete {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-unit);
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.chat-sidebar__delete:hover,
+.chat-sidebar__delete:focus-visible {
+  color: var(--color-danger);
+}
+
+.chat-sidebar__delete:focus-visible {
+  outline: 2px solid var(--color-danger);
+  outline-offset: -2px;
+}
+
+.chat-sidebar__item-title {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-sidebar__item-date {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+}
+
+/* -------------------------------------------------------------------- */
+/* Seletor de Escopo_de_Documentos (task 22.2)                           */
+/* -------------------------------------------------------------------- */
+.chat-scope {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-unit);
+  padding: calc(var(--space-unit) * 1.5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-muted);
+}
+
+.chat-scope__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-unit);
+}
+
+.chat-scope__label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.chat-scope__clear {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-primary);
+  font-size: var(--font-size-label);
+  padding: 0;
+}
+
+.chat-scope__clear:hover {
+  text-decoration: underline;
+}
+
+.chat-scope__hint,
+.chat-scope__empty {
+  margin: 0;
+  font-size: var(--font-size-label);
+}
+
+.chat-scope__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-label);
+}
+
+/* Busca por nome + lista de resultados */
+.chat-scope__search {
+  position: relative;
+}
+
+.chat-scope__search-input {
+  width: 100%;
+  padding: var(--space-unit) calc(var(--space-unit) * 1.5);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+}
+
+.chat-scope__search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.chat-scope__search-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 24%, transparent);
+}
+
+.chat-scope__search-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chat-scope__results {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  margin: calc(var(--space-unit) * 0.5) 0 0;
+  padding: calc(var(--space-unit) * 0.5);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 0.25);
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.chat-scope__result {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 0.75);
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--color-text);
+  border-radius: var(--radius-control);
+  padding: calc(var(--space-unit) * 0.75) var(--space-unit);
+  font-size: var(--font-size-body);
+  transition: background-color 0.15s ease;
+}
+
+.chat-scope__result:hover {
+  background-color: var(--color-surface-muted);
+}
+
+.chat-scope__result-check {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chat-scope__result-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-scope__no-results {
+  margin: calc(var(--space-unit) * 0.5) 0 0;
+  font-size: var(--font-size-label);
+}
+
+/* Chips removíveis do escopo atual */
+.chat-scope__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space-unit) * 0.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-scope__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 0.5);
+  padding: calc(var(--space-unit) * 0.25) calc(var(--space-unit) * 0.75)
+    calc(var(--space-unit) * 0.25) calc(var(--space-unit) * 1);
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+}
+
+.chat-scope__chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.chat-scope__chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--font-size-body);
+  line-height: 1;
+  transition: background-color 0.15s ease;
+}
+
+.chat-scope__chip-remove:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
+.chat-scope__chip-remove:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* -------------------------------------------------------------------- */
+/* Barra superior (título + nova sessão)                                */
+/* -------------------------------------------------------------------- */
+.chat__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-unit);
+}
+
+/* -------------------------------------------------------------------- */
+/* Histórico da conversa                                                */
+/* -------------------------------------------------------------------- */
+.chat__history {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 1.5);
+  min-height: 240px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding: var(--space-unit);
+}
+
+.chat__empty {
+  margin: auto;
+  text-align: center;
+}
+
+/* -------------------------------------------------------------------- */
+/* Bolhas de mensagem                                                   */
+/* -------------------------------------------------------------------- */
+.chat__bubble {
+  max-width: 78%;
+  padding: calc(var(--space-unit) * 1.5) calc(var(--space-unit) * 2);
+  border-radius: var(--radius-card);
+}
+
+.chat__bubble-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: var(--font-size-body);
+}
+
+/* Bolha do usuário: alinhada à direita, tom suave do primário. */
+.chat__bubble--user {
+  align-self: flex-end;
+  background-color: color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+  color: var(--color-text);
+  border-bottom-right-radius: var(--radius-control);
+}
+
+/* Bolha do assistente: alinhada à esquerda, superfície sutil. */
+.chat__bubble--assistant {
+  align-self: flex-start;
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+  border-bottom-left-radius: var(--radius-control);
+}
+
+/* Notícia (status não-ok / erro): borda de atenção discreta. */
+.chat__bubble--notice {
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* Slot das referências de origem — preenchido pela task 15.2. */
+.chat__sources {
+  margin-top: var(--space-unit);
+}
+
+/* -------------------------------------------------------------------- */
+/* Indicador de "processando" (três pontinhos animados)                 */
+/* -------------------------------------------------------------------- */
+.chat__typing {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-unit) * 0.5);
+}
+
+.chat__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text-muted);
+  opacity: 0.4;
+  animation: chat-typing 1.2s infinite ease-in-out;
+}
+
+.chat__dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.chat__dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes chat-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* -------------------------------------------------------------------- */
+/* Erro (banner discreto acima do composer)                             */
+/* -------------------------------------------------------------------- */
+.chat__error {
+  margin: 0;
+  font-size: var(--font-size-label);
+  color: var(--color-danger);
+}
+
+/* -------------------------------------------------------------------- */
+/* Composer (campo de entrada + enviar)                                 */
+/* -------------------------------------------------------------------- */
+.chat__composer {
+  display: flex;
+  gap: var(--space-unit);
+  align-items: center;
+}
+
+.chat__input {
+  flex: 1;
+  padding: var(--space-unit) calc(var(--space-unit) * 1.5);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+}
+
+.chat__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.chat__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 24%, transparent);
+}
+
+.chat__input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Acessibilidade: rótulo visualmente oculto porém disponível a leitores. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

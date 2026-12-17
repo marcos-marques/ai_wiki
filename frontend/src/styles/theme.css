@@ -1,0 +1,94 @@
+/*
+ * Tema visual global da Interface_Web da IA Wiki (design system).
+ *
+ * Estes tokens são NORMATIVOS e derivam da seção "Padrão visual (design system)"
+ * do design.md. As tarefas 14.2 / 14.3 / 15.x DEVEM consumir estas CSS variables
+ * (nunca valores hard-coded) para preservar a hierarquia visual e o mapeamento de
+ * cores de status.
+ *
+ * Estética: SaaS moderna e "clean" — cards arredondados sobre fundo cinza-claro,
+ * verde como cor de destaque, teal escuro como cor secundária, sombras suaves e
+ * bastante espaço em branco.
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* Cores                                                              */
+  /* ------------------------------------------------------------------ */
+  --color-canvas: #e9ecee; /* Fundo geral (atrás dos cards) */
+  --color-surface: #ffffff; /* Superfície de cards, listas, campos, modais */
+  --color-surface-muted: #f4f6f7; /* Superfícies sutis: hover, linhas alternadas, chips neutros */
+  --color-primary: #5b9a6f; /* Destaque: botões primários, pill ativa, foco */
+  --color-primary-hover: #4e8a62; /* Estado hover/press do primário */
+  --color-secondary: #2c5561; /* Teal escuro: ênfase, cabeçalhos, ícones */
+  --color-text: #1f2a2e; /* Texto principal */
+  --color-text-muted: #6b7a80; /* Texto secundário: metadados, rótulos, placeholders */
+  --color-border: #e2e6e8; /* Bordas de 1px e divisores */
+
+  /* Status de Documento (chips) e sinais de estado */
+  --color-success: #5b9a6f; /* indexado / deltas positivos */
+  --color-warning: #d9a441; /* em processamento */
+  --color-danger: #d96c6c; /* falha no processamento / erros */
+
+  /* ------------------------------------------------------------------ */
+  /* Forma, sombra e espaçamento                                        */
+  /* ------------------------------------------------------------------ */
+  --radius-card: 20px; /* Cantos de cards e modais */
+  --radius-control: 12px; /* Botões e campos de entrada */
+  --radius-pill: 999px; /* Pills de navegação, chips de status, avatares */
+  --shadow-card: 0 8px 24px rgba(31, 42, 46, 0.08); /* Sombra difusa e suave */
+  --space-unit: 8px; /* Grade de espaçamento base (múltiplos de 8) */
+  --card-padding: 24px; /* Preenchimento interno padrão dos cards */
+
+  /* ------------------------------------------------------------------ */
+  /* Tipografia                                                         */
+  /* ------------------------------------------------------------------ */
+  --font-family-base: "Inter", "Nunito Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-section: 28px; /* Título de seção */
+  --font-size-card-title: 18px; /* Título de card */
+  --font-size-body: 14px; /* Corpo */
+  --font-size-label: 12px; /* Rótulo / metadado */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reset leve + base tipográfica                                      */
+/* ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+button {
+  font-family: inherit;
+}

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ia-wiki"
+version = "0.1.0"
+description = "IA Wiki - hybrid LLM Wiki core + vector RAG fallback knowledge base"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "python-multipart>=0.0.9",
+    "sqlalchemy>=2.0",
+    "chromadb>=0.4.22",
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.98",
+    "httpx>=0.27",
+]
+# Optional SDKs for the real LLM / embedding providers. Not required for the
+# default fake providers; install with:  pip install -e ".[llm]"
+llm = [
+    "openai>=1.0",
+    "anthropic>=0.34",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra"
+
+[tool.hypothesis]
+# Default profile: minimum of 100 examples per property, as required by the
+# design's Testing Strategy. Profiles are registered/loaded in tests/conftest.py.
+max_examples = 100

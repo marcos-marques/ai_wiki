@@ -1,0 +1,242 @@
+/*
+ * Estilos da área de Wiki (tasks 21.1 / 21.2).
+ *
+ * Consome EXCLUSIVAMENTE os tokens do design system (theme.css) — nunca
+ * valores hard-coded — preservando a hierarquia visual das demais áreas
+ * (card, chips em pill, cores de acento teal/neutro).
+ */
+
+.wiki-area {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 3);
+}
+
+/* Layout de duas colunas: índice à esquerda, detalhe à direita. */
+.wiki-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: calc(var(--space-unit) * 3);
+  align-items: start;
+}
+
+/* -------------------------------------------------------------------- */
+/* Índice de páginas                                                    */
+/* -------------------------------------------------------------------- */
+.wiki-index {
+  display: block;
+}
+
+.wiki-index__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 0.5);
+}
+
+.wiki-index__item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 0.25);
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-control);
+  padding: var(--space-unit) calc(var(--space-unit) * 1.5);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.wiki-index__item:hover {
+  background-color: var(--color-border);
+}
+
+.wiki-index__item--active {
+  border-color: color-mix(in srgb, var(--color-secondary) 45%, var(--color-border));
+  background-color: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface-muted));
+}
+
+.wiki-index__title {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-body);
+}
+
+.wiki-index__topic {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+}
+
+/* -------------------------------------------------------------------- */
+/* Detalhe da página                                                    */
+/* -------------------------------------------------------------------- */
+.wiki-detail {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 2);
+  min-width: 0;
+}
+
+.wiki-detail--status {
+  padding: calc(var(--space-unit) * 2) 0;
+}
+
+.wiki-detail__header {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 0.25);
+}
+
+.wiki-detail__title {
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-secondary);
+}
+
+.wiki-detail__topic {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+}
+
+/*
+ * Conteúdo curado renderizado como texto pré-formatado (ver WikiMarkdown.tsx):
+ * preserva quebras de linha e espaços do Markdown sem interpretar HTML,
+ * evitando qualquer risco de XSS.
+ */
+.wiki-detail__content {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+  line-height: 1.55;
+}
+
+.wiki-detail__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-body);
+}
+
+/*
+ * Corpo do detalhe em duas colunas: conteúdo à esquerda (flexível) e painel
+ * de relacionados à direita (coluna de largura fixa). Em telas estreitas,
+ * empilha (relacionados abaixo do conteúdo) — ver media query no fim.
+ */
+.wiki-detail__body {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--space-unit) * 3);
+}
+
+.wiki-detail__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.wiki-detail__aside {
+  flex: 0 0 auto;
+  width: 220px;
+  max-width: 100%;
+  position: sticky;
+  top: calc(var(--space-unit) * 2);
+}
+
+/* -------------------------------------------------------------------- */
+/* Relacionados (Cross_Links navegáveis)                                */
+/* -------------------------------------------------------------------- */
+/*
+ * No painel lateral, os relacionados empilham verticalmente (coluna). O rótulo
+ * fica no topo e cada Cross_Link é um chip que ocupa a largura da coluna.
+ */
+.wiki-related {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--space-unit) * 0.75);
+}
+
+.wiki-related__label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.wiki-related__chips {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-unit) * 0.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wiki-related__chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--space-unit) * 0.25);
+  width: 100%;
+  max-width: 100%;
+  text-align: left;
+  cursor: pointer;
+  padding: calc(var(--space-unit) * 0.25) calc(var(--space-unit) * 1);
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 40%, var(--color-border));
+  background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-surface-muted));
+  color: var(--color-secondary);
+  font-size: var(--font-size-label);
+  line-height: 1.4;
+  transition: background-color 0.15s ease;
+}
+
+.wiki-related__chip:hover {
+  background-color: color-mix(in srgb, var(--color-secondary) 18%, var(--color-surface-muted));
+}
+
+.wiki-related__chip-title {
+  font-weight: var(--font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.wiki-related__chip-topic {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+}
+
+/* -------------------------------------------------------------------- */
+/* Responsivo: em telas estreitas, o corpo empilha (relacionados abaixo)  */
+/* -------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .wiki-detail__body {
+    flex-direction: column;
+  }
+
+  .wiki-detail__aside {
+    width: 100%;
+    position: static;
+  }
+
+  /* Ao empilhar, os relacionados voltam a fluir em linha (chips lado a lado). */
+  .wiki-related {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .wiki-related__chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .wiki-related__chip {
+    width: auto;
+    flex-direction: row;
+    align-items: baseline;
+  }
+}

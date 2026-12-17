@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.hypothesis/
+
+# Variáveis de ambiente locais (segredos). O .env NÃO é versionado; apenas o
+# template .env.example fica no repositório.
+.env
+.env.*
+!.env.example
+
+# Local storage runtime artifacts
+storage/raw/*
+!storage/raw/.gitkeep
+storage/wiki/pages/*
+!storage/wiki/pages/.gitkeep
+# index.md e log.md são gerados em tempo de execução (recriados no startup)
+storage/wiki/index.md
+storage/wiki/log.md
+storage/vector/
+storage/metadata.db
